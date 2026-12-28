@@ -1,0 +1,299 @@
+<!doctype html><html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mini Rental Management - ផ្ទាំងគ្រប់គ្រង</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Sans Khmer','Khmer OS Battambang',sans-serif;background:#fafafa;color:#151515;display:flex;font-size:14px;line-height:1.7}
+aside{width:250px;flex:none;background:#fff;border-right:1px solid #e5e5e5;padding:20px 16px;min-height:100vh}h1{font-size:24px}h2{font-size:17px}.logo{font-size:24px;font-weight:700;color:#303f78;margin-bottom:20px}
+aside a{display:block;padding:10px 14px;border-radius:8px;color:inherit;text-decoration:none}aside a:hover,aside a.on{background:#f1f1f2}
+main{flex:1;padding:32px;min-width:0}header,.acts,.head,.money{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:24px}.two{grid-template-columns:1fr 1fr}.card{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:24px;min-width:0}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 16px}.kpi span,small{display:block;color:#666;font-size:12px}.kpi strong{display:block;font-size:28px}
+.g{color:#16a34a}.red{color:#dc2626}.n{color:#303f78}.y{color:#ca8a04}.money{justify-content:flex-start;gap:32px;border-top:1px solid #eee;padding-top:16px}
+.ring{width:160px;height:160px;border-radius:50%;margin:28px auto;background:conic-gradient(#eab308 60%,#f3f3f3 0);display:grid;place-items:center}.ring b{width:136px;height:136px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;color:#ca8a04}
+.c{text-align:center}.acts{justify-content:flex-start;margin-top:24px}button{font:inherit;background:#fff;border:1px solid #ddd;border-radius:10px;padding:8px 14px;cursor:pointer}
+ul{list-style:none;margin-top:12px}li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #eee}.r{text-align:right}.tag{display:inline-block;background:#cf3b80;color:#fff;border-radius:20px;padding:1px 12px;font-size:12px}
+svg{width:100%;margin-top:16px}svg text{font-size:13px;fill:#666}
+@media(max-width:1000px){.grid,.two{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}}@media(max-width:700px){body{display:block}aside{width:100%;min-height:0;display:flex;overflow-x:auto;padding:8px}aside a{white-space:nowrap}.logo{display:none}main{padding:16px}li{flex-direction:column}.r{text-align:left}}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;white-space:nowrap}th{color:#666;font-size:12px}.scroll{overflow-x:auto}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:12px}label{font-size:12px;color:#666;display:grid}input,select{font:inherit;border:1px solid #ddd;border-radius:8px;padding:6px 10px;max-width:190px}section{margin-top:24px}.pri{background:#303f78;color:#fff}#msg{color:#dc2626;margin-top:8px}aside a{display:flex;align-items:center;gap:12px}aside a svg{width:20px;height:20px;margin:0;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.logo{font-size:17px}button[data-del]{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:600;padding:4px 14px;border-radius:20px;transition:.15s}button[data-del]:hover{background:#b91c1c;box-shadow:0 3px 10px #dc262655;transform:translateY(-1px)}button[data-del][data-sure]{background:#7f1d1d}#rc:not(:empty){position:fixed;inset:0;background:#0008;overflow:auto;padding:20px;z-index:9}.sheet{background:#fff;max-width:440px;margin:auto;padding:22px;border-radius:18px}.sheet b{display:block}.sheet table th,.sheet table td{white-space:normal;padding:8px 4px}.sheet table{border-top:1px solid #ddd;margin:12px 0}.pair{display:flex;justify-content:space-between;gap:12px;margin:6px 0}.big{border-top:2px solid #222;padding-top:8px;font-size:16px}.noprint{margin-top:16px}
+@media print{#rc:not(:empty){position:static;background:none;padding:0}#rc:not(:empty)~*,.noprint{display:none!important}}.mp{display:flex;align-items:center;gap:8px;position:relative}.mp button{height:40px;min-width:40px;font-size:18px}.mp .ml{display:flex;align-items:center;gap:8px;border-color:transparent;background:none;font-weight:700;font-size:16px;min-width:170px;justify-content:center}.ml svg{width:20px;height:20px;margin:0;fill:none;stroke:currentColor;stroke-width:2}#month{position:absolute;opacity:0;pointer-events:none;bottom:0;left:50px;width:1px;height:1px}
+.acts .btn{background:#fff;border:1px solid #ddd;border-radius:10px;padding:8px 14px;color:inherit;text-decoration:none;font-weight:600}.acts .btn:hover{background:#f1f1f2}.all{color:inherit;text-decoration:none;font-weight:600;font-size:13px}.list li{justify-content:flex-start;cursor:pointer}.list .grow{flex:1}.list b{display:block}i{font-style:normal}.counts{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:#666;font-size:13px}.counts span{display:flex;align-items:center;gap:5px}.counts i{display:flex}.counts svg{width:17px;height:17px;margin:0;fill:none;stroke:currentColor;stroke-width:2}.top,.scrim{display:none}
+@media(max-width:1180px) and (pointer:coarse),(max-width:900px){body{display:block}.top{display:flex;position:sticky;top:0;z-index:5;gap:12px;align-items:center;background:#fff;border-bottom:1px solid #e5e5e5;padding:10px 14px;color:#303f78}.top button{font-size:22px;min-width:44px;height:44px;padding:0}
+aside{display:block;position:fixed;top:0;bottom:0;left:0;width:270px;max-width:85%;min-height:0;overflow-y:auto;padding:16px;z-index:7;transform:translateX(-100%);visibility:hidden;transition:.2s}
+body.open aside{transform:none;visibility:visible}body.open .scrim{display:block;position:fixed;inset:0;background:#0006;z-index:6}.logo{display:block}aside a{white-space:normal;min-height:44px}
+main{padding:16px}.grid,.two{grid-template-columns:1fr}.card{padding:16px}h1{font-size:19px}input,select{font-size:16px;max-width:100%}button{min-height:40px}}
+@media(max-width:600px){.kpi{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}form>label,form>button,form input,form select{width:100%}li{flex-direction:row;flex-wrap:wrap}}
+@media print{.top,.scrim{display:none!important}}.methods{display:flex;flex-wrap:wrap;gap:12px 32px;border-top:1px solid #eee;padding-top:16px}.methods span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.methods svg{width:22px;height:22px;margin:0;fill:none;stroke:currentColor;stroke-width:2}.methods em{font-style:normal;color:#666}.methods b{color:#151515}.methods .bank{color:#2563eb}.bar{display:none}
+@media(max-width:1180px) and (pointer:coarse),(max-width:900px){.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e5e5e5;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.bar a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#555;font-size:11px;white-space:nowrap}.bar svg{width:48px;height:30px;margin:0;padding:4px 0;border-radius:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bar a.on{color:#303f78;font-weight:700}.bar a.on svg{background:#e6e9f2}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+@media print{.bar{display:none!important}}.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 16px}.br{display:grid;grid-template-columns:95px 1fr auto;gap:8px;align-items:center;font-size:12px;margin-top:8px}.br div{background:#f1f1f2;border-radius:6px;height:10px;overflow:hidden}.br i{display:block;height:100%}.big b{font-size:18px}
+@media(max-width:1180px) and (pointer:coarse),(max-width:900px){#burger,aside,.scrim{display:none!important}.top{justify-content:center;font-size:17px;padding:14px;padding-top:calc(14px + env(safe-area-inset-top,0px))}}#gate{position:fixed;inset:0;background:#fafafa;z-index:20;padding:40px 16px;overflow:auto}#gate form{display:grid;gap:14px}#gate input{width:100%;max-width:none}.syncbar{text-align:right;font-size:12px;color:#666}.mp{gap:4px}.mp button{min-width:36px;padding:6px}.mp .ml{min-width:140px}.brand{display:block;width:100%;max-width:210px;height:auto;margin:0 auto}.top .brand{width:auto;height:40px}.about{margin:8px 0 0;padding-left:20px;list-style:disc}.about li{display:list-item;border:0;padding:3px 0}.card p{max-width:75ch}</style></head><body><div id="rc"></div><div class="top"><button type="button" id="burger" aria-label="Menu" aria-expanded="false" onclick="menu()">☰</button><img class="brand" alt="Mini Rental Management"></div><div class="scrim" onclick="menu(false)"></div><aside onclick="if(event.target.closest('a'))menu(false)"><div class="logo"><img class="brand" alt="Mini Rental Management"></div><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l6-6 4 3 7-6 M15 2h5v5 M4 21v-4 M9 21v-7 M14 21v-6 M19 21v-10"/></svg>ផ្ទាំងគ្រប់គ្រង</a><a href="#units"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/></svg>ផ្ទះ/អគារ</a><a href="#invoices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z M14 3v5h5 M9 13h6 M9 17h6"/></svg>វិក្កយបត្រ</a><a href="#collect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.5-1.5-3-1.5s-3 .7-3 2.2 1.5 2 3 2.3 3 .8 3 2.3-1.500 2.2-3 2.200-2.500-.500-3-1.500 M12 5.500v13"/></svg>ប្រមូលប្រាក់</a><a href="#tenants"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 14 0v1 M16 4a4 4 0 0 1 0 8 M18 14a6 6 0 0 1 4 6v1"/></svg>អ្នកជួល</a><a href="#payments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>ការទូទាត់</a><a href="#expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l2.300 1.500L9.700 3 12 4.500 14.300 3l2.400 1.500L19 3v18l-2.300-1.500-2.400 1.500-2.300-1.500L9.700 21l-2.400-1.500L5 21z M9 9h6 M9 13h6"/></svg>ចំណាយ</a><a href="#meters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9.500 9.500 0 1 1 16 0 M12 14l4-4"/></svg>ការអានលេខកុងទ័រ</a><a href="#reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v16a2 2 0 0 0 2 2h15 M9 17v-4 M14 17V7 M19 17v-7"/></svg>របាយការណ៍</a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>អំពីខ្ញុំ</a></aside><nav class="bar"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l6-6 4 3 7-6 M15 2h5v5 M4 21v-4 M9 21v-7 M14 21v-6 M19 21v-10"/></svg><span>ផ្ទាំងគ្រប់គ្រង</span></a><a href="#units"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/></svg><span>ផ្ទះ/អគារ</span></a><a href="#tenants"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 14 0v1 M16 4a4 4 0 0 1 0 8 M18 14a6 6 0 0 1 4 6v1"/></svg><span>អ្នកជួល</span></a><a href="#collect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.5-1.5-3-1.5s-3 .7-3 2.2 1.5 2 3 2.3 3 .8 3 2.3-1.500 2.2-3 2.200-2.500-.500-3-1.500 M12 5.500v13"/></svg><span>ប្រមូល</span></a><a href="#invoices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z M14 3v5h5 M9 13h6 M9 17h6"/></svg><span>វិក្កយបត្រ</span></a></nav><main><header><h1>សូមស្វាគមន៍, ម្ចាស់ផ្ទះគំរូ!</h1><div class="mp"><button type="button" onclick="shift(-12)" aria-label="ឆ្នាំមុន">«</button><button type="button" onclick="shift(-1)" aria-label="ខែមុន">‹</button><button type="button" class="ml" onclick="pick()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span id="mlabel"></span></button><button type="button" onclick="shift(1)" aria-label="ខែបន្ទាប់">›</button><button type="button" onclick="shift(12)" aria-label="ឆ្នាំបន្ទាប់">»</button><input type="month" id="month" value="2026-10" tabindex="-1" aria-label="ខែ"></div></header><p id="msg" role="alert"></p><div id="view"></div></main><script>
+const $=s=>document.querySelector(s), RATE=4000, E=.25, W=.5, KEY='joulhub1';
+const rooms=[['A01',150,157,10],['A02',150,163,12],['A03',170,150,14],['A04',160],['A05',170,168,14],['A06',160,134,12]];
+function seed(){const d={units:[],tenants:[],meters:[],invoices:[],payments:[],expenses:[{id:1,date:'2026-10-05',desc:'ជួសជុលបំពង់ទឹក',amt:55}]};
+rooms.forEach(([r,rent,e,w],i)=>{d.units.push({id:i+1,building:'អគារគំរូ មាត់ទន្លេ',room:r,rent});if(!e)return;
+d.tenants.push({id:i+1,name:'អ្នកជួលគំរូ '+r,phone:'',room:r});d.meters.push({id:i+1,month:'2026-10',room:r,e,w});
+d.invoices.push({id:i+1,month:'2026-10',room:r,name:'អ្នកជួលគំរូ '+r,total:rent+e*E+w*W})});
+[[1,'09','សាច់ប្រាក់'],[2,'08','ធនាគារ'],[5,'07','ធនាគារ']].forEach(([n,day,method],i)=>{const v=d.invoices.find(x=>x.id==n);d.payments.push({id:i+1,inv:n,date:'2026-10-'+day,amt:v.total,method})});return d}
+let db, month=new Date().toLocaleDateString('sv').slice(0,7);
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+
+const dmy=d=>d?d.split('-').reverse().join('/'):'-';
+const num=v=>v===undefined||v===''?'-':+v;
+function addHistory(d){const sample=x=>x.name.startsWith('អ្នកជួលគំរូ');
+if(d.history||!d.invoices.length||!d.invoices.every(sample)||!d.tenants.every(sample))return d;
+[[5,840,40],[6,892,60],[7,935,35],[8,978,80],[9,1012,45]].forEach(([m,target,cost])=>{const month='2026-0'+m;if(d.invoices.some(v=>v.month==month))return;
+const list=rooms.filter(r=>r[2]),kwh=Math.round((target-800-5*8*W)/E);
+list.forEach(([room,rent],i)=>{const e=Math.floor(kwh/5)+(i<kwh%5?1:0),id=next(d.invoices),total=rent+e*E+8*W;
+d.invoices.push({id,month,room,name:'អ្នកជួលគំរូ '+room,building:'អគារគំរូ មាត់ទន្លេ',rent,e,w:8,total});d.meters.push({id:next(d.meters),month,room,e,w:8});
+d.payments.push({id:next(d.payments),inv:id,date:month+'-0'+(5+i),amt:total,method:i%2?'ធនាគារ':'សាច់ប្រាក់'})});
+d.expenses.push({id:next(d.expenses),date:month+'-05',desc:'ចំណាយថែទាំ (គំរូ)',amt:cost})});d.history=1;return d}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));window.onSaved?.()}catch(e){alert('រក្សាទុកមិនបាន! សូមចុច Backup ក្នុងម៉ឺនុយ របាយការណ៍ ភ្លាមៗ')}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const both=n=>usd(n)+' ('+Math.round(n*RATE).toLocaleString('en-US')+'៛)';
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0), next=a=>Math.max(0,...a.map(x=>x.id))+1;
+db=addHistory(db||seed());
+db.tenants.forEach(t=>{if(!t.date&&t.name.startsWith('អ្នកជួលគំរូ'))t.date='2026-01-01'});
+try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+const paid=v=>sum(db.payments.filter(p=>p.inv==v.id),p=>+p.amt), bal=v=>Math.round((v.total-paid(v))*100)/100;
+const today=()=>new Date().toLocaleDateString('sv');
+const status=v=>bal(v)<=0?'<b class=g>បានបង់</b>':today()>v.month+'-15'?'<b class=red>ហួសកំណត់</b>':paid(v)?'<b class=y>បានបង់ខ្លះ</b>':'<b class=y>រង់ចាំ</b>';
+const tenant=r=>db.tenants.find(t=>t.room==r);
+const table=(h,rows)=>'<div class=scroll><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+(rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')||'<tr><td colspan='+h.length+'>មិនទាន់មានទិន្នន័យ</td></tr>')+'</table></div>';
+const card=(t,b)=>'<section class=card><h2>'+t+'</h2>'+b+'</section>';
+const inp=(n,l,type='text',val='')=>`<label>${l}<input name=${n} type=${type} value="${val}" required ${type=='number'?'min=0 step=any':''}></label>`;
+const sel=(n,l,o)=>`<label>${l}<select name=${n} required>${o.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
+const form=(k,body,btn)=>`<form data-k=${k}>${body}<button class=pri>${btn}</button></form>`;
+const del=(k,id)=>`<button data-del=${k} data-id=${id}>🗑 លុប</button>`;
+const stats=()=>{const inv=db.invoices.filter(v=>v.month==month),pay=db.payments.filter(p=>p.date.startsWith(month)),ex=db.expenses.filter(x=>x.date.startsWith(month));
+return {inv,pay,ex,billed:sum(inv,v=>v.total),got:sum(pay,p=>+p.amt),spent:sum(ex,x=>+x.amt)}};
+const pages={
+home(){const s=stats(),n=s.inv.filter(v=>bal(v)<=0).length,pc=s.inv.length?Math.round(n/s.inv.length*100):0;
+const k=[['ចេញវិក្កយបត្រប្រចាំខែ',s.billed,''],['ប្រមូលបាន',s.got,'g'],['ចំណាយ',-s.spent,'red'],['ប្រាក់ចំណេញសុទ្ធ',s.got-s.spent,'n']];
+return `<div class=grid><div class=card><h2>ទិដ្ឋភាពទូទៅប្រាក់ចំណូល</h2><div class=kpi>${k.map(([l,v,c])=>`<div><span>${l}</span><strong class="${c}">${usd(v)}</strong><small>${Math.round(v*RATE).toLocaleString('en-US')}៛</small></div>`).join('')}</div>${methods(s.pay)}</div><div class="card c"><h2>ប្រមូលប្រាក់</h2><div class=ring style="background:conic-gradient(from 270deg,#eab308 ${pc}%,#eee 0)"><b>${pc}%</b></div>${counts(s.inv)}</div></div>`
++quick()+lists(s)},
+units(){return card('បន្ថែមបន្ទប់',form('units',inp('building','អគារ')+inp('room','លេខបន្ទប់')+inp('rent','ថ្លៃជួល ($)','number'),'រក្សាទុក'))+card('បញ្ជីផ្ទះ/អគារ',table(['អគារ','បន្ទប់','ថ្លៃជួល','ស្ថានភាព',''],db.units.map(u=>[esc(u.building),esc(u.room),usd(+u.rent),tenant(u.room)?'កំពុងជួល':'<span class=g>ទំនេរ</span>',del('units',u.id)])))},
+tenants(){const free=db.units.filter(u=>!tenant(u.room));return card('បន្ថែមអ្នកជួល',free.length?form('tenants',inp('name','ឈ្មោះ')+inp('phone','ទូរស័ព្ទ','tel')+inp('date','ថ្ងៃខែឆ្នាំចូល','date',today())+sel('room','បន្ទប់ទំនេរ',free.map(u=>[u.room,u.room])),'រក្សាទុក'):'<p>គ្មានបន្ទប់ទំនេរ សូមបន្ថែមបន្ទប់ជាមុន</p>')+card('បញ្ជីអ្នកជួល',table(['ឈ្មោះ','ទូរស័ព្ទ','ថ្ងៃខែឆ្នាំចូល','បន្ទប់',''],db.tenants.map(t=>[esc(t.name),esc(t.phone),dmy(t.date),esc(t.room),del('tenants',t.id)])))},
+meters(){return card('កត់ត្រាលេខកុងទ័រ (ចេញវិក្កយបត្រស្វ័យប្រវត្តិ)',db.tenants.length?form('meters',sel('room','បន្ទប់',db.tenants.map(t=>[t.room,t.room+' - '+t.name]))+inp('eo','ភ្លើង លេខចាស់','number',0)+inp('en','ភ្លើង លេខថ្មី','number')+inp('wo','ទឹក លេខចាស់','number',0)+inp('wn','ទឹក លេខថ្មី','number')+inp('trash','ថ្លៃសំរាម ($)','number',0)+inp('wifi','ថ្លៃ WiFi ($)','number',0),'រក្សាទុក និងចេញវិក្កយបត្រ'):'<p>សូមបន្ថែមអ្នកជួលជាមុន</p>')+card('ការអានខែនេះ',table(['បន្ទប់','ភ្លើងលេខចាស់','ភ្លើងលេខថ្មី','អគ្គិសនី (kWh)','ទឹកលេខចាស់','ទឹកលេខថ្មី','ទឹក (m³)',''],db.meters.filter(m=>m.month==month).map(m=>[esc(m.room),num(m.eo),num(m.en),+m.e,num(m.wo),num(m.wn),+m.w,del('meters',m.id)])))},
+invoices(){return card('វិក្កយបត្រ',`<p>ដើម្បីចេញវិក្កយបត្រថ្មី សូមចូល <a href=#meters>ការអានលេខកុងទ័រ</a></p>`+invTable(stats().inv,true))},
+collect(){const open=db.invoices.filter(v=>bal(v)>0);return card('ប្រមូលប្រាក់',open.length?form('payments',sel('inv','វិក្កយបត្រ',open.map(v=>[v.id,`${v.room} - ${v.month} - ជំពាក់ ${usd(bal(v))}`]))+inp('amt','ចំនួន ($)','number')+inp('late','ថ្លៃពិន័យយឺត ($)','number',0)+inp('date','ថ្ងៃបង់','date',today().startsWith(month)?today():month+'-10')+sel('method','វិធីបង់',[['សាច់ប្រាក់','សាច់ប្រាក់'],['ធនាគារ','ធនាគារ']]),'ទទួលប្រាក់'):'<p>គ្មានវិក្កយបត្រជំពាក់</p>')+card('វិក្កយបត្រជំពាក់ទាំងអស់',invTable(open))},
+payments(){return card('ការទូទាត់',payTable(stats().pay,true))},
+expenses(){return card('បន្ថែមចំណាយ',form('expenses',inp('date','ថ្ងៃ','date',month+'-01')+inp('desc','បរិយាយ')+inp('amt','ចំនួន ($)','number'),'រក្សាទុក'))+card('ចំណាយខែនេះ',table(['ថ្ងៃ','បរិយាយ','ចំនួន',''],stats().ex.map(x=>[x.date,esc(x.desc),usd(+x.amt),del('expenses',x.id)])))},
+reports(){const bk=card('រក្សាទុកទិន្នន័យបម្រុង (Backup)',`<p>សូម Backup ឲ្យបានញឹកញាប់ ហើយទុកឯកសារនៅ USB ឬ Google Drive</p><p><button class=pri onclick=backup()>⬇ Backup</button> <label>ស្តារទិន្នន័យពីឯកសារ Backup<input type=file accept=.json onchange=restore(this)></label></p>`);
+const ms=[...new Set([...db.invoices.map(v=>v.month),...db.payments.map(p=>p.date.slice(0,7)),...db.expenses.map(x=>x.date.slice(0,7))])].sort();
+return report()+bk+'<p class=acts><button onclick=print()>បោះពុម្ព</button> <button data-reset=1>កំណត់ទិន្នន័យគំរូឡើងវិញ</button> <button data-reset=2>លុបទិន្នន័យទាំងអស់ (ចាប់ផ្តើមថ្មី)</button></p>'}};
+function invTable(a,canDel){return table(['ខែ','បន្ទប់','អ្នកជួល','សរុប','ជំពាក់','ស្ថានភាព',''],a.map(v=>[v.month,esc(v.room),esc(v.name),both(v.total),usd(bal(v)),status(v),(isLate(v)?`<button type=button class=pri onclick="payNow(${v.id})">ទទួលប្រាក់</button> `:'')+view(v.id)+(canDel?' '+del('invoices',v.id):'')]))}
+function payTable(a,canDel){return table(['ថ្ងៃ','បន្ទប់','ចំនួន','វិធីបង់',''],a.map(p=>[p.date,esc(db.invoices.find(v=>v.id==p.inv)?.room),both(+p.amt),esc(p.method),view(p.inv)+(canDel?' '+del('payments',p.id):'')]))}
+const canView=v=>!!v;
+const isLate=v=>bal(v)>0&&today()>v.month+'-15';
+let payId=null;
+function payNow(id){payId=id;if(location.hash=='#collect')render();else location.hash='collect'}
+const view=id=>canView(db.invoices.find(v=>v.id==id))?`<button type=button onclick="receipt(${id})">🧾 មើល</button>`:'';
+function receipt(id){const v=db.invoices.find(v=>v.id==id);if(!canView(v))return;
+const t=tenant(v.room),m=db.meters.find(m=>m.room==v.room&&m.month==v.month)||{},u=db.units.find(u=>u.room==v.room)||{};
+const e=+(v.e??m.e??0),w=+(v.w??m.w??0),late=v.late||0,sub=v.total-late,rent=v.rent??(sub-e*E-w*W);
+const riel=n=>Math.round(n*RATE).toLocaleString('en-US')+'៛';
+const line=(label,qty,n)=>`<tr><td>${label}</td><td>${qty}</td><td class=r><b>${riel(n)}</b><small>${usd(n)}</small></td></tr>`;
+const range=(a,b)=>a===undefined?'':` (${a} → ${b})`;
+const [y,mo]=v.month.split('-'),d=new Date(+y,mo-1,1),km=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const got=paid(v),left=bal(v);
+$('#rc').innerHTML=`<div class=sheet><div class=c><h2>Invoice / វិក្កយបត្រ</h2><small>INV-${y}${mo}-${String(v.id).padStart(3,'0')}</small></div>
+<div class=pair><div><small>PROPERTY / អចលនទ្រព្យ</small><b>${esc(v.building||u.building||'-')}</b></div><div class=r><small>Period / រយៈពេលគិតប្រាក់</small><b>${d.toLocaleString('en-US',{month:'long'})} ${y} / ${km[mo-1]} ${y}</b><small>Due Date / កាលកំណត់បង់</small><b>${dmy(v.month+'-15')}</b></div></div>
+<hr><small>TENANT / អ្នកជួល</small><div class=pair><div><small>Name / ឈ្មោះ</small><b>${esc(v.name)}</b><small>Phone / ទូរស័ព្ទ</small><b>${esc(v.phone||(t&&t.name==v.name?t.phone:'')||'-')}</b></div><div><small>Room / បន្ទប់</small><b>${esc(v.room)}</b></div></div>
+<table><tr><th>Description / បរិយាយ</th><th>Qty / បរិមាណ</th><th class=r>Amount / ចំនួន</th></tr>
+${line('Monthly Rent / ថ្លៃជួលប្រចាំខែ','-',rent)}${line('Electricity / អគ្គិសនី'+range(v.eo,v.en),e+' kWh',e*E)}${line('Water / ទឹក'+range(v.wo,v.wn),w+' m³',w*W)}${v.trash?line('Trash / សំរាម','-',v.trash):''}${v.wifi?line('WiFi','-',v.wifi):''}</table>
+<div class=pair><span>Subtotal / សរុបរង</span><span>${usd(sub)}</span></div>${late?`<div class="pair red"><span>Late Fee / ថ្លៃពិន័យយឺត</span><span>+${usd(late)}</span></div>`:''}
+<div class="pair big"><b>Total / ចំនួនសរុប</b><b>${usd(v.total)} (${riel(v.total)})</b></div><div class="pair g"><span>Paid / បានបង់</span><span>-${usd(got)} (${riel(got)})</span></div>
+${left>0?`<div class="pair red"><b>Balance / នៅជំពាក់</b><b>${usd(left)} (${riel(left)})</b></div>`:'<h2 class="c g">✓ Paid in Full / បានបង់រួចរាល់</h2>'}
+<div class="c noprint"><button class=pri onclick=print()>បោះពុម្ព / PDF</button> <button onclick="$('#rc').innerHTML=''">បិទ</button></div></div>`}
+const KM=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+function setMonth(m){month=m;$('#month').value=m;render()}
+function shift(n){const [y,m]=month.split('-').map(Number),d=new Date(y,m-1+n,1);setMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+function pick(){try{$('#month').showPicker()}catch(e){$('#month').focus()}}
+const quick=()=>'<div class=acts>'+[['meters','◔ កត់ត្រាលេខកុងទ័រ'],['invoices','🗎 ចេញវិក្កយបត្រ'],['units','＋ បន្ថែមអគារ ឬផ្ទះ'],['expenses','🧾 បន្ថែមចំណាយ'],['reports','📊 មើលរបាយការណ៍'],['about','ℹ️ អំពីខ្ញុំ']].map(([k,t])=>`<a class=btn href=#${k}>${t}</a>`).join('')+'</div>';
+function item(v,icon,right){const u=db.units.find(u=>u.room==v.room)||{};return `<li ${canView(v)&&!isLate(v)?`onclick="receipt(${v.id})"`:isLate(v)?`onclick="payNow(${v.id})"`:'style="cursor:default"'}><span class=ic>${icon}</span><div class=grow><b>${esc(v.name)}</b><small>${esc(v.building||u.building||'')} • បន្ទប់ ${esc(v.room)}</small></div><div class=r>${right}</div></li>`}
+function lists(s){
+const got=[...s.pay].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(p=>{const v=db.invoices.find(v=>v.id==p.inv),[y,m,d]=p.date.split('-');return v?item(v,'<i class=g>✓</i>',`<b class=g>+${both(+p.amt)}</b><small>${d}/${KM[m-1]}/${y}</small>`):''}).join('');
+const open=s.inv.filter(v=>bal(v)>0);
+const owe=open.map(v=>{const n=Math.round((Date.parse(v.month+'-15')-Date.parse(today()))/864e5);return item(v,'<i class=y>◷</i>',`<b class=y>${both(bal(v))}</b>${n<0?'<button type=button class=pri>ទទួលប្រាក់</button> ':''}<span class=tag>${n>0?'ត្រូវបង់ក្នុង '+n+' ថ្ងៃ':n==0?'ត្រូវបង់ថ្ងៃនេះ':'ហួសកំណត់ '+-n+' ថ្ងៃ'}</span>`)}).join('');
+const box=(title,link,body)=>`<div class=card><div class=head><h2>${title}</h2><a class=all href=#${link}>មើលទាំងអស់</a></div><ul class=list>${body||'<li>មិនទាន់មានទិន្នន័យ</li>'}</ul></div>`;
+return '<div class="grid two">'+box('<i class=g>✓</i> ការទូទាត់ថ្មីៗ','payments',got)+box(`🗎 វិក្កយបត្រជំពាក់ <span class=tag>${open.length} រង់ចាំការទូទាត់</span>`,'collect',owe)+'</div>'}
+function counts(a){const late=v=>bal(v)>0&&today()>v.month+'-15';
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+return '<div class=counts>'+[['g','<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',a.filter(v=>bal(v)<=0).length,'បានបង់'],
+['red','<path d="M12 4l9 16H3z M12 10v4 M12 17h.01"/>',a.filter(late).length,'ហួសកំណត់']].map(([c,d,n,t])=>`<span><i class=${c}>${ic(d)}</i>${n} ${t}</span>`).join('')+'</div>'}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='rental-backup-'+today()+'.json';a.click()}
+async function restore(el){try{const d=JSON.parse(await el.files[0].text());
+if(!['units','tenants','meters','invoices','payments','expenses'].every(k=>Array.isArray(d[k])))throw 0;
+if(!confirm('ទិន្នន័យបច្ចុប្បន្ននឹងត្រូវជំនួស។ បន្តទេ?'))return;db=d;save();render();fail('ស្តារទិន្នន័យបានជោគជ័យ')}catch(e){fail('ឯកសារ Backup មិនត្រឹមត្រូវ')}finally{el.value=''}}
+function menu(open){const o=document.body.classList.toggle('open',open);$('#burger').setAttribute('aria-expanded',o)}
+function methods(pay){const row=(method,label,cls,d)=>`<span class=${cls}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><em>${label}៖</em> <b>${both(sum(pay.filter(p=>p.method==method),p=>+p.amt))}</b></span>`;
+return '<div class=methods>'+row('សាច់ប្រាក់','សាច់ប្រាក់','g','<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>')+row('ធនាគារ','ផ្ទេរប្រាក់តាមធនាគារ','bank','<path d="M3 9l9-6 9 6z M5 12v6M10 12v6M14 12v6M19 12v6M3 21h18"/>')+'</div>'}
+let span=6;
+function setSpan(n){span=n;render()}
+function report(){const [y,m]=month.split('-').map(Number),keep=month,rows=[];
+for(let i=0;i<span;i++){const d=new Date(y,m-1-i,1);month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');const t=stats();rows.push({name:KM[d.getMonth()]+' '+d.getFullYear(),...t,profit:t.got-t.spent,owe:sum(t.inv,bal)})}
+month=keep;
+const max=Math.max(1,...rows.map(r=>Math.max(r.billed,r.got,r.spent)));
+const total=k=>sum(rows,r=>r[k]);
+const tile=(label,n,cls)=>`<div><span>${label}</span><strong class="${cls}">${usd(n)}</strong><small>${Math.round(n*RATE).toLocaleString('en-US')}៛</small></div>`;
+const bar=(label,n,color)=>`<div class=br><span>${label}</span><div><i style="width:${n/max*100}%;background:${color}"></i></div><b>${usd(n)}</b></div>`;
+return card(`សរុប ${span} ខែ`,'<p class=acts>'+[3,6,12].map(n=>`<button type=button ${n==span?'class=pri':''} onclick="setSpan(${n})">${n} ខែ</button>`).join('')+'</p><div class=kpi>'+tile('ចេញវិក្កយបត្រ',total('billed'),'')+tile('ប្រមូលបាន',total('got'),'g')+tile('ចំណាយ',total('spent'),'red')+tile('ចំណេញសុទ្ធ',total('profit'),'n')+'</div>')
++'<div class=months>'+rows.map(r=>card(r.name,r.billed||r.got||r.spent?bar('ចេញវិក្កយបត្រ',r.billed,'#94a3b8')+bar('ប្រមូលបាន',r.got,'#16a34a')+bar('ចំណាយ',r.spent,'#dc2626')+`<div class="pair big"><span>ចំណេញសុទ្ធ</span><b class=${r.profit<0?'red':'n'}>${usd(r.profit)}</b></div><div class=pair><span>នៅជំពាក់</span><b class=y>${usd(r.owe)}</b></div>`:'<p><small>មិនទាន់មានទិន្នន័យ</small></p>')).join('')+'</div>'}
+// បំពេញព័ត៌មានទំនាក់ទំនង (ទុកទទេ នឹងមិនបង្ហាញ)
+const ABOUT={name:'',phone:'',email:''};
+pages.about=()=>{const list=a=>'<ul class=about>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const contact=[['អ្នកទទួលខុសត្រូវ',ABOUT.name],['ទូរស័ព្ទ',ABOUT.phone],['អ៊ីមែល',ABOUT.email]].filter(x=>x[1]).map(([k,v])=>k+'៖ '+esc(v));
+return card('អំពីខ្ញុំ','<p><b>Mini Rental Management</b> ជាកម្មវិធីសម្រាប់ជួយម្ចាស់ផ្ទះ និងអ្នកគ្រប់គ្រងអគារជួល ក្នុងការកត់ត្រា និងតាមដានការជួលឲ្យមានសណ្តាប់ធ្នាប់ ច្បាស់លាស់ និងងាយស្រួលផ្ទៀងផ្ទាត់។</p>')
++card('គោលបំណង','<p>កាត់បន្ថយការកត់ត្រាដោយដៃ ជួយគណនាថ្លៃប្រចាំខែ និងផ្តល់ព័ត៌មានចំណូល ចំណាយ និងប្រាក់ជំពាក់ សម្រាប់ការសម្រេចចិត្ត។</p>')
++card('មុខងារសំខាន់ៗ',list(['គ្រប់គ្រងអគារ បន្ទប់ និងអ្នកជួល','កត់ត្រាលេខកុងទ័រភ្លើង និងទឹក ព្រមទាំងចេញវិក្កយបត្រ','ទទួលប្រាក់ និងបោះពុម្ពវិក្កយបត្រជាភាសាខ្មែរ និងអង់គ្លេស','កត់ត្រាចំណាយ','មើលរបាយការណ៍ប្រចាំខែ','រក្សាទុកទិន្នន័យបម្រុង (Backup) និងស្តារឡើងវិញ']))
++card('ការរក្សាទុក និងការការពារទិន្នន័យ',list(['ទិន្នន័យរក្សាទុកក្នុង browser នៃឧបករណ៍ដែលប្រើ។ ប្រសិនបើបានកំណត់ Login និង Sync ទិន្នន័យក៏ត្រូវរក្សាទុកលើ Cloud (Supabase) ផងដែរ។','សូម Backup ទិន្នន័យជាប្រចាំ ហើយទុកឯកសារនៅកន្លែងមានសុវត្ថិភាព ព្រោះវាមានព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នកជួល។','សូមកុំចែករំលែកពាក្យសម្ងាត់ ឬឯកសារ Backup ទៅអ្នកដែលគ្មានការអនុញ្ញាត។']))
++card('ទំនួលខុសត្រូវរបស់អ្នកប្រើប្រាស់','<p>អ្នកប្រើប្រាស់ត្រូវផ្ទៀងផ្ទាត់លេខកុងទ័រ តម្លៃ និងចំនួនប្រាក់ មុនផ្តល់វិក្កយបត្រ។ កម្មវិធីនេះជាឧបករណ៍ជំនួយក្នុងការគ្រប់គ្រង មិនជំនួសកិច្ចសន្យាជួល ឬការប្រឹក្សាផ្នែកគណនេយ្យ និងច្បាប់ទេ។</p>')
++(contact.length?card('ទំនាក់ទំនង',list(contact)):'')
++card('អំពីកម្មវិធី Version 1.0','<p><b>Mini Rental Management Version 1.0</b> (ធ្នូ 2026) គឺជាកំណែដំបូង ដែលផ្តោតលើការងារចាំបាច់ប្រចាំខែសម្រាប់អគារជួលខ្នាតតូច។</p><p><b>ការណែនាំសម្រាប់ការប្រើប្រាស់លើកដំបូង៖</b></p>'+list(['សាកល្បងជាមួយទិន្នន័យគំរូ រួចលុបចេញ មុនបញ្ចូលទិន្នន័យពិត','ផ្ទៀងផ្ទាត់វិក្កយបត្រខែដំបូងដោយដៃ','ចុច Backup ជាប្រចាំ ហើយសាកស្តារម្តង'])+'<p><b>ចំណុចដែលកំណែនេះមិនទាន់មាន៖</b></p>'+list(['ការកែប្រែទិន្នន័យដែលបានរក្សាទុក (ត្រូវលុប ហើយបញ្ចូលថ្មី)','ការប្តូរតម្លៃភ្លើង ទឹក និងអត្រាប្តូរប្រាក់ពីអេក្រង់','ការកំណត់សិទ្ធិអ្នកប្រើប្រាស់ច្រើនកម្រិត'])+'<p>មតិយោបល់ពីអ្នកប្រើប្រាស់ នឹងជួយកែលម្អកំណែបន្ទាប់។</p>')};
+function render(){$('#mlabel').textContent=KM[+month.slice(5)-1]+' '+month.slice(0,4);const p=pages[location.hash.slice(1)]?location.hash.slice(1):'home';$('#view').innerHTML=pages[p]();$('#msg').textContent='';$('#month').value=month;const mp=document.querySelector('.mp');if(mp)mp.style.display=p=='about'?'none':'';
+if(p=='collect'&&payId){const v=db.invoices.find(v=>v.id==payId),f=$('#view form');if(v&&f){f.inv.value=v.id;f.amt.value=bal(v);f.date.value=today();f.scrollIntoView({block:'center'})}payId=null}document.querySelectorAll('aside a,.bar a').forEach(a=>a.className=a.hash=='#'+p?'on':'')}
+const fail=t=>{$('#msg').textContent=t};
+document.addEventListener('submit',ev=>{ev.preventDefault();if(!ev.target.dataset.k)return;const k=ev.target.dataset.k,o=Object.fromEntries(new FormData(ev.target));
+if(k=='units'&&db.units.some(u=>u.room==o.room))return fail('លេខបន្ទប់នេះមានរួចហើយ');
+if(k=='payments'){const v=db.invoices.find(v=>v.id==o.inv);o.inv=+o.inv;const late=+o.late||0;if(!(o.amt>0)||o.amt>Math.round((bal(v)+late)*100)/100)return fail('ចំនួនត្រូវធំជាង 0 និងមិនលើសប្រាក់ជំពាក់ + ពិន័យ');v.late=(v.late||0)+late;v.total=Math.round((v.total+late)*100)/100}
+if(k=='meters'){if(db.invoices.some(v=>v.room==o.room&&v.month==month))return fail('បន្ទប់នេះមានវិក្កយបត្រខែនេះរួចហើយ');if(+o.en<+o.eo||+o.wn<+o.wo)return fail('លេខថ្មីមិនអាចតូចជាងលេខចាស់');o.e=o.en-o.eo;o.w=o.wn-o.wo;o.month=month;
+const u=db.units.find(u=>u.room==o.room);db.invoices.push({id:next(db.invoices),month,room:o.room,name:tenant(o.room).name,phone:tenant(o.room).phone,building:u.building,rent:+u.rent,e:o.e,w:o.w,eo:+o.eo,en:+o.en,wo:+o.wo,wn:+o.wn,trash:+o.trash,wifi:+o.wifi,total:Math.round((+u.rent+o.e*E+o.w*W+ +o.trash+ +o.wifi)*100)/100})}
+db[k].push({id:next(db[k]),...o});save();render();if(k=='payments')receipt(o.inv)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const {del:k,id,reset}=b.dataset;if(!k&&!reset)return;
+if(!b.dataset.sure){b.dataset.sure=1;b.textContent='ចុចម្ដងទៀតដើម្បីបញ្ជាក់';return}
+if(reset){db=reset=='2'?{units:[],tenants:[],meters:[],invoices:[],payments:[],expenses:[],history:1}:addHistory(seed());save();return render()}
+const x=db[k].find(x=>x.id==id);
+if(k=='units'&&tenant(x.room))return fail('មិនអាចលុបបន្ទប់ដែលកំពុងជួល');
+if(k=='meters'){const v=db.invoices.find(v=>v.room==x.room&&v.month==x.month);if(v&&paid(v))return fail('វិក្កយបត្រនេះបានទទួលប្រាក់ហើយ សូមលុបការទូទាត់ជាមុនសិន');db.invoices=db.invoices.filter(y=>y!=v)}
+if(k=='invoices'){if(paid(x))return fail('សូមលុបការទូទាត់ជាមុន');db.meters=db.meters.filter(m=>m.room!=x.room||m.month!=x.month)}
+if(k=='payments'&&+x.late){const v=db.invoices.find(v=>v.id==x.inv);v.late-=+x.late;v.total=Math.round((v.total-x.late)*100)/100}
+db[k]=db[k].filter(y=>y!=x);save();render()});
+$('#month').onchange=e=>setMonth(e.target.value||month);
+onhashchange=render;render();
+</script><script>(()=>{const L='data:image/png;base64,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';const set=()=>document.querySelectorAll('img.brand:not([src])').forEach(i=>i.src=L);set();new MutationObserver(set).observe(document.body,{childList:true})})()</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+(()=>{
+const SUPABASE_URL='https://ziljagnksbefzcqqyqgn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_4XxYCoClPM81Vs33lzgXQg_5B_7HA21'; // ប្រើតែ anon/publishable key ប៉ុណ្ណោះ
+const $$=s=>document.querySelector(s);
+const gate=document.createElement('div');
+gate.style.cssText='position:fixed;inset:0;z-index:9999;background:#f8fafc;display:flex;align-items:center;justify-content:center;padding:20px';
+gate.innerHTML=`<form id=lg style="width:100%;max-width:340px;display:grid;gap:12px">
+<h2 style="margin:0;color:#134e5e">ចូលគណនី Mini Rental</h2>
+<input name=email type=email placeholder="អ៊ីមែល" required autocomplete=username style="padding:12px;font-size:16px">
+<input name=pw type=password placeholder="ពាក្យសម្ងាត់ (យ៉ាងតិច ៨ តួ)" minlength=8 required autocomplete=current-password style="padding:12px;font-size:16px">
+<button class=pri value=in style="padding:12px">ចូលគណនី</button>
+<button value=up style="padding:12px">បង្កើតគណនីថ្មី</button><p id=lgmsg role=status></p></form>`;
+document.body.appendChild(gate);
+const say=t=>$$('#lgmsg').textContent=t;
+if(!window.supabase||SUPABASE_URL.includes('YOUR-'))return say('សូមដាក់ SUPABASE_URL និង anon key ក្នុងកូដជាមុន (ឬពិនិត្យអ៊ីនធឺណិត)');
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+window.sb=sb;
+const OWNER=KEY+'-owner', DIRTY=KEY+'-dirty';
+const empty=()=>({units:[],tenants:[],meters:[],invoices:[],payments:[],expenses:[],history:1});
+let uid,timer,queue=Promise.resolve(true);
+const push=()=>queue=queue.then(async()=>{
+  const sent=JSON.stringify(db);
+  const {error}=await sb.from('app_data').upsert({user_id:uid,data:JSON.parse(sent),updated_at:new Date().toISOString()});
+  if(!error&&sent===JSON.stringify(db))localStorage.removeItem(DIRTY);
+  return !error;
+}).catch(()=>false);
+async function open(user){
+  uid=user.id;
+  const owner=localStorage.getItem(OWNER), mine=owner===uid;
+  if(mine&&localStorage.getItem(DIRTY)) await push();
+  else{
+    const {data,error}=await sb.from('app_data').select('data').eq('user_id',uid).maybeSingle();
+    if(error&&!mine)return say('ទាញទិន្នន័យមិនបាន៖ '+error.message);
+    if(!error){
+      if(data)db=data.data;
+      else{
+        if(owner||!confirm('យកទិន្នន័យដែលមានក្នុងឧបករណ៍នេះ ដាក់ចូលគណនីនេះទេ?'))db=empty();
+        if(!await push())return say('រក្សាទុកលើ Cloud មិនបាន');
+      }
+      localStorage.setItem(KEY,JSON.stringify(db));
+    }
+  }
+  localStorage.setItem(OWNER,uid);
+  window.onSaved=()=>{localStorage.setItem(DIRTY,'1');clearTimeout(timer);timer=setTimeout(push,800)};
+  gate.remove();render();
+  const out=document.createElement('button');
+  out.textContent='ចាកចេញ';out.className='noprint';
+  out.style.cssText='position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:50';
+  out.onclick=async()=>{
+    if(!await push())return alert('មិនទាន់ Sync បានទេ។ សូមភ្ជាប់អ៊ីនធឺណិត រួចសាកម្ដងទៀត');
+    await sb.auth.signOut();[KEY,OWNER,DIRTY].forEach(k=>localStorage.removeItem(k));location.reload();
+  };
+  document.body.appendChild(out);
+}
+addEventListener('online',()=>{if(uid&&localStorage.getItem(DIRTY))push()});
+$$('#lg').onsubmit=async e=>{
+  e.preventDefault();e.stopPropagation();
+  const f=e.target,cred={email:f.email.value,password:f.pw.value};say('សូមរង់ចាំ…');
+  const up=e.submitter&&e.submitter.value==='up';
+  const {data,error}=up?await sb.auth.signUp({...cred,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword(cred);
+  if(error)return say(error.message);
+  if(!data.session)return say('សូមពិនិត្យអ៊ីមែល ដើម្បីបញ្ជាក់គណនី រួចចូលម្ដងទៀត');
+  open(data.session.user);
+};
+sb.auth.getSession().then(({data})=>{if(data.session)open(data.session.user)});
+})();
+
+// KHQR + ផ្ញើវិក្កយបត្រជារូបភាពទៅ Telegram
+(()=>{
+const original=receipt;
+const pickQR=id=>{
+  const i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=()=>{const img=new Image();img.onload=()=>{
+    const s=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    db.khqr=c.toDataURL('image/jpeg',.92);URL.revokeObjectURL(img.src);save();receipt(id);
+  };img.src=URL.createObjectURL(i.files[0])};
+  i.click();
+};
+receipt=function(id){
+  original(id);
+  const sheet=document.querySelector('#rc .sheet');if(!sheet)return;
+  const v=db.invoices.find(v=>v.id==id),acts=sheet.querySelector('.noprint');
+  if(db.khqr&&bal(v)>0){
+    const box=document.createElement('div');box.className='c';
+    const img=new Image();img.src=db.khqr;img.style.cssText='width:220px;max-width:100%';
+    const p=document.createElement('p');p.textContent='ស្កេន KHQR ហើយបញ្ចូលចំនួន '+both(bal(v));
+    box.append(img,p);sheet.insertBefore(box,acts);
+  }
+  const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;acts.append(' ',b);return b};
+  btn(db.khqr?'ប្ដូររូប KHQR':'ដាក់រូប KHQR',()=>pickQR(id));
+  const bot=btn('ផ្ញើស្វ័យប្រវត្តិ (Bot)',async()=>{
+    if(!window.sb||!window.html2canvas)return alert('សូមចូលគណនី និងភ្ជាប់អ៊ីនធឺណិត');
+    const k=v.room+'|'+v.name,chat=(db.chats||{})[k]||prompt('Telegram Chat ID របស់ '+v.name);
+    if(!chat)return;
+    bot.disabled=true;bot.textContent='កំពុងផ្ញើ…';
+    try{
+      const c=await html2canvas(sheet,{scale:2,backgroundColor:'#fff',ignoreElements:el=>el.classList.contains('noprint')});
+      const fd=new FormData();fd.append('chat_id',chat.trim());
+      fd.append('photo',await new Promise(r=>c.toBlob(r,'image/png')),'invoice.png');
+      const {error}=await window.sb.functions.invoke('send-invoice',{body:fd});
+      if(error)throw error;
+      (db.chats=db.chats||{})[k]=chat.trim();save();bot.textContent='✓ បានផ្ញើ';
+    }catch(e){bot.disabled=false;bot.textContent='ផ្ញើមិនបាន ចុចសាកម្ដងទៀត'}
+  });
+  let file;
+  const send=btn('រៀបចំរូបផ្ញើ Telegram',async()=>{
+    if(file){
+      if(navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file]}).catch(()=>{});
+      const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();return;
+    }
+    if(!window.html2canvas)return alert('សូមភ្ជាប់អ៊ីនធឺណិត រួចបើកទំព័រម្ដងទៀត');
+    send.textContent='កំពុងរៀបចំ…';
+    try{
+      const c=await html2canvas(sheet,{scale:2,backgroundColor:'#fff',ignoreElements:el=>el.classList.contains('noprint')});
+      const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+      file=new File([blob],`invoice-${v.month}-${v.room}.png`,{type:'image/png'});
+      send.textContent='ផ្ញើទៅ Telegram';
+    }catch(e){send.textContent='សាកម្ដងទៀត'}
+  });
+};
+})();
+</script>
+</body></html>
